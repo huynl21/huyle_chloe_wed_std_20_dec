@@ -3,7 +3,7 @@
 Link: https://huynl21.github.io/huyle_chloe_wed_std_20_dec/
 
 ## Cách dùng
-- **Gửi chung 1 link cho mọi người.** Khi mở, khách tự điền tên/nickname → tên được "viết" lên phong bì → chạm nơ mở thiệp → thiệp, báo hỷ, ảnh tải về đều mang tên họ. Trình duyệt nhớ tên cho lần mở sau (có nút "Đổi tên").
+- **Gửi chung 1 link cho mọi người.** Khi mở, khách tự điền tên/nickname → tên được "viết" lên bìa → chạm để bìa gấp đôi mở ra 2 bên → thiệp, báo hỷ, ảnh tải về đều mang tên họ. Trình duyệt nhớ tên cho lần mở sau (có nút "Đổi tên").
 - **Hoặc link điền sẵn tên:** `.../?to=Anh%20Minh` (thêm `&xh=cháu` để đổi chữ "con" trong thiệp báo hỷ). Tạo hàng loạt ở `tao-thiep.html`.
 - Cuối trang: **Tải ảnh thiệp** → PNG đúng mẫu thiệp trắng, có tên khách (điện thoại: mở bảng chia sẻ → "Lưu hình ảnh").
 
