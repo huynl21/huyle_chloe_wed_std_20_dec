@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tạo thiệp · Huy &amp; Hằng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Monsieur+La+Doulaise&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/*__BASE_CSS__*/
+body{background:var(--paper-2)}
+.wrap{width:min(100%,560px);margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+header{text-align:center;padding:10px 0 14px}
+header .logo{width:40px;margin:0 auto}
+header h1{font-weight:400;font-size:38px;line-height:1.1;margin-top:16px}
+header h1 em{font-family:var(--script);font-style:normal;font-size:1.15em}
+header p{color:var(--ink-2);margin-top:8px}
+.core{display:flex;flex-direction:column;gap:20px}
+.core h2{font-weight:500;font-size:22px;display:flex;align-items:baseline;gap:12px}
+.core h2 small{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.pv{border-radius:6px;background:#fff;padding:0;box-shadow:0 30px 50px -34px rgba(40,34,26,.45),0 0 0 1px var(--hair-2);overflow:hidden}
+.pv canvas{display:block;width:100%;height:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.link{font-size:13px;color:var(--ink-2);word-break:break-all;padding:12px 14px;border-radius:14px;background:rgba(30,29,27,.04);line-height:1.4}
+.f textarea{font-size:17px;line-height:1.6}
+.note{font-size:14px;color:var(--mute);font-style:italic;line-height:1.5}
+.views{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><i class="logo"></i><h1>Tạo <em>thiệp</em> theo tên</h1><p>Điền tên khách → lưu ảnh, PDF hoặc gửi link riêng.</p></header>
+
+  <div class="shell"><div class="core">
+    <h2>Một khách <small>01</small></h2>
+    <div class="f"><label for="g">Tên khách mời</label><input id="g" placeholder="Anh Minh &amp; Chị Lan" autocomplete="off"></div>
+    <div class="f"><label>Xưng hô trong thiệp báo hỷ (“của … chúng tôi”)</label>
+      <div class="seg" id="xh" data-v="con"><button type="button" class="on" data-v="con">Con</button><button type="button" data-v="cháu">Cháu</button></div></div>
+    <div class="pv"><canvas id="pv"></canvas></div>
+    <div class="acts">
+      <button class="btn" id="png">Lưu ảnh <i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></button>
+      <button class="btn ghost" id="pdf">Tải PDF <i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></button>
+    </div>
+    <div class="f"><label>Link thiệp online (đã điền sẵn tên)</label></div>
+    <div class="link" id="link"></div>
+    <div class="acts">
+      <button class="btn" id="share">Gửi link <i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button>
+      <button class="btn ghost" id="copy">Sao chép <i><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></i></button>
+      <a class="btn ghost" id="open" target="_blank" rel="noopener">Xem thử <i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
+    </div>
+  </div></div>
+
+  <div class="shell"><div class="core">
+    <h2>Nhiều khách <small>02</small></h2>
+    <div class="f"><label for="many">Mỗi dòng một tên — <span id="n">0</span> khách</label>
+      <textarea id="many" rows="6" placeholder="Anh Minh &amp; Chị Lan&#10;Cô Hoa&#10;Gia đình chú Tuấn"></textarea></div>
+    <div class="acts">
+      <button class="btn" id="pdfAll">PDF tất cả <i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></button>
+      <button class="btn ghost" id="linksAll">Sao chép link <i><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg></i></button>
+    </div>
+    <p class="note">PDF: mỗi khách một trang (khổ 4 × 6 inch). Link dùng xưng hô đang chọn ở trên.</p>
+  </div></div>
+
+  <p class="note" style="text-align:center">Không cần link riêng cũng được: gửi chung 1 link, khách tự điền tên khi mở thiệp.</p>
+  <div class="views">
+    <a class="btn ghost" href="index.html" target="_blank">Xem thiệp <i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
+  </div>
+</div>
+<div class="toast" id="toast" style="bottom:calc(24px + env(safe-area-inset-bottom))"></div>
+
+<script>
+/*__RENDER_JS__*/
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const st = { xh: 'con' };
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); };
+  const busy = async (btn, fn) => { btn.disabled = true; try { await fn(); } catch (e) { toast('Lỗi: ' + e.message); } finally { btn.disabled = false; } };
+  const guest = () => $('#g').value.trim();
+  const link = g => { const u = new URL('index.html', location.href); if (g) u.searchParams.set('to', g); if (st.xh !== 'con') u.searchParams.set('xh', st.xh); return u.href; };
+  const names = () => $('#many').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+  let timer;
+  const refresh = () => {
+    $('#link').textContent = link(guest()); $('#open').href = link(guest());
+    clearTimeout(timer); timer = setTimeout(() => Invite.draw($('#pv'), { guest: guest(), scale: .6 }), 150);
+  };
+  const seg = (el, key) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    st[key] = b.dataset.v; el.dataset.v = b.dataset.v; el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); refresh(); }));
+  seg($('#xh'), 'xh');
+  $('#g').addEventListener('input', refresh);
+  $('#many').addEventListener('input', () => $('#n').textContent = names().length);
+
+  $('#png').addEventListener('click', e => busy(e.currentTarget, () => Invite.savePNG({ guest: guest() })));
+  $('#pdf').addEventListener('click', e => busy(e.currentTarget, () => Invite.savePDF([{ guest: guest() }])));
+  $('#copy').addEventListener('click', () => navigator.clipboard.writeText(link(guest())).then(() => toast('Đã sao chép link')));
+  $('#share').addEventListener('click', async () => {
+    const url = link(guest()), text = `Trân trọng kính mời ${guest() || 'bạn'} tới dự tiệc cưới của Huy & Hằng — 20.12.2026 ✉`;
+    if (navigator.share) { try { await navigator.share({ title: 'Thiệp cưới Huy & Hằng', text, url }); } catch (e) {} }
+    else navigator.clipboard.writeText(text + '\n' + url).then(() => toast('Đã sao chép lời mời + link'));
+  });
+  $('#pdfAll').addEventListener('click', e => { const list = names(); if (!list.length) return toast('Nhập ít nhất một tên');
+    const b = e.currentTarget; busy(b, async () => { toast(`Đang tạo ${list.length} trang…`); await Invite.savePDF(list.map(g => ({ guest: g }))); }); });
+  $('#linksAll').addEventListener('click', () => { const list = names(); if (!list.length) return toast('Nhập ít nhất một tên');
+    navigator.clipboard.writeText(list.map(g => `${g}: ${link(g)}`).join('\n')).then(() => toast(`Đã sao chép ${list.length} link`)); });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
