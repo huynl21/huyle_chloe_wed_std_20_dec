@@ -18,7 +18,7 @@ Link: https://huynl21.github.io/huyle_chloe_wed_std_20_dec/
 ## Sửa nội dung
 Sửa trong `src/` → chạy `python build.py` → commit & push. Chữ trên thiệp web nằm trong `src/a.html`; chữ trên ảnh tải về nằm trong `src/render.js` (sửa cả hai cho khớp).
 
-Font: tên cô dâu chú rể = *Monsieur La Doulaise* (giống mẫu, không có dấu tiếng Việt → viết không dấu); tên khách = *Pinyon Script* (có dấu); chữ in = *EB Garamond*.
+Font: tên cô dâu chú rể = *Cormorant Garamond Light Italic* (mảnh, có dấu); tên khách = *Pinyon Script* (có dấu); chữ in = *EB Garamond*.
 
 ## Còn lại
 - Hồi âm (RSVP) đang chỉ lưu trên máy khách → nối Google Form/Sheet nếu muốn nhận.
