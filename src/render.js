@@ -1,14 +1,14 @@
 /* ── Vẽ thiệp chính (bản trắng) ra ảnh PNG / PDF — dùng chung cho index & tao-thiep ── */
 window.Invite = (() => {
   const W = 1200, H = 1800, INK = '#2A2928', MUTE = '#7D7A72', SOFT = '#55534E';
-  const SERIF = '"EB Garamond", Georgia, serif', NAMES = '"Cormorant Garamond", Georgia, serif', SCRIPT = '"Pinyon Script", cursive',
+  const SERIF = '"EB Garamond", Georgia, serif', NAMES = '"Pinyon Script", cursive', SCRIPT = '"Pinyon Script", cursive',
         HAN = '"Noto Serif SC","Songti SC","SimSun",serif';
 
   const ready = () => Promise.all([
     document.fonts.load(`500 30px ${SERIF}`, 'CÙNG GIA ĐÌNH TRÂN TRỌNG'),
     document.fonts.load(`600 30px ${SERIF}`, 'HẢI ĐĂNG'),
     document.fonts.load(`italic 400 30px ${SERIF}`, 'Together Sunday'),
-    document.fonts.load(`italic 300 120px ${NAMES}`, 'Lê Huy Thúy Hằng &'),
+    document.fonts.load(`120px ${NAMES}`, 'Lê Huy Thúy Hằng &'),
     document.fonts.load(`70px ${SCRIPT}`, 'Anh Chị Ơi Hằng Đức'),
   ]).catch(() => {});
 
@@ -40,9 +40,9 @@ window.Invite = (() => {
     t(c, 'CÙNG GIA ĐÌNH HAI BÊN', 382, { track: 6 });
     t(c, 'Together with their families', 424, { size: 30, italic: true, weight: 400, color: MUTE });
 
-    t(c, 'Lê Huy', 600, { size: 122, family: NAMES, weight: 300, italic: true });
-    t(c, '&', 686, { size: 78, family: NAMES, weight: 300, italic: true, color: MUTE });
-    t(c, 'Thúy Hằng', 800, { size: 122, family: NAMES, weight: 300, italic: true });
+    t(c, 'Lê Huy', 598, { size: 124, family: NAMES, weight: 400 });
+    t(c, '&', 684, { size: 90, family: NAMES, weight: 400, color: MUTE });
+    t(c, 'Thúy Hằng', 800, { size: 124, family: NAMES, weight: 400 });
 
     t(c, 'TRÂN TRỌNG KÍNH MỜI', 956, { track: 6 });
     if (guest.trim()) t(c, guest.trim(), 1046, { size: 78, family: SCRIPT, weight: 400, maxW: 760 });
