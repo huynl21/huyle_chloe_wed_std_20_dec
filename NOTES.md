@@ -1,26 +1,24 @@
-# Thiệp cưới online — Huy & Hằng
+# Thiệp cưới online — Huy & Hằng · 20.12.2026
 
-**Câu hỏi:** Thiệp online (xem ~100% trên điện thoại) nên trông/tương tác thế nào?
+Link: https://huynl21.github.io/huyle_chloe_wed_std_20_dec/
 
-## Files gửi khách / dùng
-| File | Dành cho | Trải nghiệm |
-|---|---|---|
-| `thiep-cuoi-A-phong-bi.html` | Khách | Phong bì + nơ → chạm mở → cuộn dọc 1 cột: thiệp · đếm ngược · thời gian & bản đồ · hồi âm. Thanh điều hướng nổi dưới đáy (vừa ngón cái). |
-| `thiep-cuoi-B-luot-thiep.html` | Khách | Bìa gấp đôi (logo tách qua nếp gấp) → 4 trang toàn màn hình vuốt ngang kiểu Stories: thiệp mời · tiệc cưới · hồi âm · hẹn gặp. |
-| `tao-thiep.html` | Cô dâu chú rể | Điền tên khách → xem trước → Lưu ảnh PNG / Tải PDF / Gửi link riêng. Nhiều khách: mỗi dòng 1 tên → 1 file PDF nhiều trang + danh sách link. |
+## Cách dùng
+- **Gửi chung 1 link cho mọi người.** Khi mở, khách tự điền tên/nickname → tên được "viết" lên phong bì → chạm nơ mở thiệp → thiệp, báo hỷ, ảnh tải về đều mang tên họ. Trình duyệt nhớ tên cho lần mở sau (có nút "Đổi tên").
+- **Hoặc link điền sẵn tên:** `.../?to=Anh%20Minh` (thêm `&xh=cháu` để đổi chữ "con" trong thiệp báo hỷ). Tạo hàng loạt ở `tao-thiep.html`.
+- Cuối trang: **Tải ảnh thiệp** → PNG đúng mẫu thiệp trắng, có tên khách (điện thoại: mở bảng chia sẻ → "Lưu hình ảnh").
 
-Thiệp theo mẫu letterpress song ngữ (ảnh tham chiếu 2 & 3): EB Garamond chữ in hoa giãn chữ + Pinyon Script cho tên cô dâu chú rể, chữ 囍 dập chìm, viền khung kép.
-
-**Link cá nhân:** `...html?to=Anh%20Minh&xh=cháu` (`xh` thay chữ "con" trong "lễ thành hôn của … chúng tôi").
+## Files
+| File | Nội dung |
+|---|---|
+| `index.html` | Thiệp gửi khách (đã ghép sẵn, chạy độc lập) |
+| `tao-thiep.html` | Cho cô dâu chú rể: ảnh/PDF theo tên (cả danh sách), link riêng |
+| `src/` | Nguồn: `a.html` (trang), `card.css` (thiệp), `render.js` (vẽ ảnh PNG/PDF), `base.css` |
+| `og.jpg` | Ảnh xem trước khi gửi link qua Zalo/Messenger |
 
 ## Sửa nội dung
-- Chữ trên thiệp (online): `src/card-top.html`, `src/card-bottom.html`
-- Chữ trên ảnh/PDF: `src/render.js` (vẽ canvas — sửa song song với 2 file trên)
-- Sau khi sửa: `python build.py` → sinh lại 3 file HTML (logo, CSS, JS nhúng sẵn).
+Sửa trong `src/` → chạy `python build.py` → commit & push. Chữ trên thiệp web nằm trong `src/a.html`; chữ trên ảnh tải về nằm trong `src/render.js` (sửa cả hai cho khớp).
 
-## Trước khi gửi thật
-- Đăng cả 3 file lên **cùng một thư mục** trên web (GitHub Pages / Netlify…) thì link cá nhân mới chạy.
-- Hồi âm hiện chỉ lưu trong trình duyệt của khách → cần nối Google Form/Sheet nếu muốn nhận.
-- `logo.png` lấy từ ảnh preview trong EPS (774px) — xuất SVG từ Illustrator nếu cần nét hơn.
+Font: tên cô dâu chú rể = *Monsieur La Doulaise* (giống mẫu, không có dấu tiếng Việt → viết không dấu); tên khách = *Pinyon Script* (có dấu); chữ in = *EB Garamond*.
 
-**Kết luận:** _(chọn A hay B — điền sau)_
+## Còn lại
+- Hồi âm (RSVP) đang chỉ lưu trên máy khách → nối Google Form/Sheet nếu muốn nhận.
