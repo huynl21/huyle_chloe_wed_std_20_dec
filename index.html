@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://huynl21.github.io/huyle_chloe_wed_std_20_dec/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Monsieur+La+Doulaise&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Monsieur+La+Doulaise&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FAF9F6; --paper-2:#F1EFEA; --card:#FFFFFD; --table:#E8E5DF;
@@ -86,6 +86,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .inv .g{margin-top:30px}
 .inv .names{font-family:"Monsieur La Doulaise",cursive;font-weight:400;font-size:clamp(34px,9.2vw,44px);line-height:1.5;margin-top:30px;display:flex;flex-direction:column;color:#2A2928}
 .inv .names em{font-style:normal;font-size:.5em;color:var(--mute);line-height:1;margin:0 0 2px}
+.inv .names .bride{display:inline-flex;flex-direction:column;align-items:flex-end;align-self:center}
+.inv .names .alias{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:max(12px,.3em);letter-spacing:.34em;margin:-.1em -.34em 0 0;line-height:1;text-transform:uppercase;color:var(--ink-2)}
 .inv .guest{font-family:"Pinyon Script",cursive;font-size:clamp(24px,7vw,30px);line-height:1.3;margin:6px auto 4px;max-width:90%;min-height:1.3em}
 .inv .guest:empty{width:60%;border-bottom:1px dotted rgba(0,0,0,.3)}
 .inv .date{font-size:clamp(13px,3.6vw,15px);letter-spacing:.3em;font-weight:500;margin:4px 0 2px;padding-left:.3em}
@@ -252,7 +254,7 @@ footer p{margin-top:6px;font-size:10px;letter-spacing:.32em;text-transform:upper
       <div class="hy" aria-hidden="true">囍</div>
       <p class="vn">Cùng gia đình hai bên</p>
       <p class="en">Together with their families</p>
-      <p class="names"><span>Le Huy</span><em>&amp;</em><span>Thuy Hang</span></p>
+      <p class="names"><span>Huy Le</span><em>&amp;</em><span class="bride"><span>Thuy Hang</span><small class="alias">Chloé</small></span></p>
       <div class="g">
         <p class="vn">Trân trọng kính mời</p>
         <p class="guest" data-guest></p>
@@ -362,14 +364,15 @@ footer p{margin-top:6px;font-size:10px;letter-spacing:.32em;text-transform:upper
 /* ── Vẽ thiệp chính (bản trắng) ra ảnh PNG / PDF — dùng chung cho index & tao-thiep ── */
 window.Invite = (() => {
   const W = 1200, H = 1800, INK = '#2A2928', MUTE = '#7D7A72', SOFT = '#55534E';
-  const SERIF = '"EB Garamond", Georgia, serif', NAMES = '"Monsieur La Doulaise", cursive', SCRIPT = '"Pinyon Script", cursive',
+  const SERIF = '"EB Garamond", Georgia, serif', NAMES = '"Monsieur La Doulaise", cursive', SCRIPT = '"Pinyon Script", cursive', THIN = '"Cormorant Garamond", Georgia, serif',
         HAN = '"Noto Serif SC","Songti SC","SimSun",serif';
 
   const ready = () => Promise.all([
     document.fonts.load(`500 30px ${SERIF}`, 'CÙNG GIA ĐÌNH TRÂN TRỌNG'),
     document.fonts.load(`600 30px ${SERIF}`, 'HẢI ĐĂNG'),
     document.fonts.load(`italic 400 30px ${SERIF}`, 'Together Sunday'),
-    document.fonts.load(`120px ${NAMES}`, 'Le Huy Thuy Hang &'),
+    document.fonts.load(`120px ${NAMES}`, 'Huy Le Thuy Hang &'),
+    document.fonts.load(`300 30px ${THIN}`, 'CHLOÉ'),
     document.fonts.load(`70px ${SCRIPT}`, 'Anh Chị Ơi Hằng Đức'),
   ]).catch(() => {});
 
@@ -401,9 +404,13 @@ window.Invite = (() => {
     t(c, 'CÙNG GIA ĐÌNH HAI BÊN', 382, { track: 6 });
     t(c, 'Together with their families', 424, { size: 30, italic: true, weight: 400, color: MUTE });
 
-    t(c, 'Le Huy', 590, { size: 112, family: NAMES, weight: 400 });
-    t(c, '&', 682, { size: 54, family: NAMES, weight: 400, color: MUTE });
-    t(c, 'Thuy Hang', 810, { size: 112, family: NAMES, weight: 400 });
+    t(c, 'Huy Le', 556, { size: 112, family: NAMES, weight: 400 });
+    t(c, '&', 648, { size: 54, family: NAMES, weight: 400, color: MUTE });
+    t(c, 'Thuy Hang', 772, { size: 112, family: NAMES, weight: 400 });
+    // tên tây căn phải theo mép chữ "Thuy Hang", nép sát bên dưới
+    c.font = `400 112px ${NAMES}`; const right = W / 2 + c.measureText('Thuy Hang').width / 2;
+    c.font = `300 30px ${THIN}`; const alias = 'CHLOÉ', aw = Array.from(alias).reduce((a, ch) => a + c.measureText(ch).width, 0) + 10 * (alias.length - 1);
+    t(c, alias, 846, { size: 30, family: THIN, weight: 300, track: 10, color: SOFT, x: right - aw / 2 });
 
     t(c, 'TRÂN TRỌNG KÍNH MỜI', 956, { track: 6 });
     if (guest.trim()) t(c, guest.trim(), 1046, { size: 78, family: SCRIPT, weight: 400, maxW: 760 });
