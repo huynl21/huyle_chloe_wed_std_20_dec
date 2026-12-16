@@ -2,6 +2,8 @@
 
 Link: https://huynl21.github.io/huyle_chloe_wed_std_20_dec/
 
+Thiệp nhà gái 25.12.2026: https://huynl21.github.io/huyle_chloe_wed_std_20_dec/25-dec/ (phần khác biệt nằm trong `src/nha-gai.py`)
+
 ## Cách dùng
 - **Gửi chung 1 link cho mọi người.** Khi mở, khách tự điền tên/nickname → tên được "viết" lên bìa → chạm để bìa gấp đôi mở ra 2 bên → thiệp, báo hỷ, ảnh tải về đều mang tên họ. Trình duyệt nhớ tên cho lần mở sau (có nút "Đổi tên").
 - **Hoặc link điền sẵn tên:** `.../?to=Anh%20Minh` (thêm `&xh=cháu` để đổi chữ "con" trong thiệp báo hỷ). Tạo hàng loạt ở `tao-thiep.html`.
