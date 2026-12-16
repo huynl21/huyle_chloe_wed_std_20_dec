@@ -22,5 +22,5 @@ Sửa trong `src/` → chạy `python build.py` → commit & push. Chữ trên t
 
 Font: tên cô dâu chú rể = *Monsieur La Doulaise* (gần giống Juliette Script, không dấu); tên khách = *Pinyon Script* (có dấu); chữ in = *EB Garamond*.
 
-## Còn lại
-- Hồi âm (RSVP) đang chỉ lưu trên máy khách → nối Google Form/Sheet nếu muốn nhận.
+## Thông báo
+Khách mở thiệp / gửi hồi âm → Apps Script (URL trong `src/a.html`) → Google Sheet + mail. Mã nguồn script: `Desktop/wedding-thong-bao/`.

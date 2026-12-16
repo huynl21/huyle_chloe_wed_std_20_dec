@@ -467,7 +467,7 @@ window.Invite = (() => {
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); };
   const intro = $('#intro');
   const ID = localStorage.getItem('hh-id') || Math.random().toString(36).slice(2, 12); localStorage.setItem('hh-id', ID);
-  const report = async d => { const r = await fetch('', { method: 'POST', body: JSON.stringify({ id: ID, card: '25.12', ...d }), keepalive: true });
+  const report = async d => { const r = await fetch('https://script.google.com/macros/s/AKfycbwHnJh-qvMvVtb_eF87mL2vZRNppRwUotzSKLf7f13Mx-fAgtGPrwHdyqLk3yyx7LWU/exec', { method: 'POST', body: JSON.stringify({ id: ID, card: '25.12', ...d }), keepalive: true });
     if (!(await r.json()).ok) throw Error('report'); };
 
   /* ── tên khách: link ?to=… hoặc khách tự điền (nhớ cho lần sau) ── */
@@ -494,7 +494,7 @@ window.Invite = (() => {
   const open = () => {
     if (opened) return;
     if (!intro.classList.contains('named')) { $('#ask').requestSubmit(); return; }
-    opened = true; report({ type: 'open', name: guest }).catch(() => {}); navigator.vibrate?.(12);
+    opened = true; report({ type: 'open', name: guest }).catch(() => {}).then(resend); navigator.vibrate?.(12);
     intro.classList.add('opening');
     setTimeout(() => intro.classList.add('open'), 250);
     setTimeout(() => { document.body.classList.remove('locked'); document.body.classList.add('ready'); startReveal(); }, 900);
@@ -553,10 +553,12 @@ window.Invite = (() => {
   const core = $('#rsvpCore'), KEY = 'rsvp-huy-hang-25-12';
   const thanks = r => { $('#thanksMsg').textContent = r.attend === 'yes' ? `Hẹn gặp ${r.name} (${r.count} người) vào sáng thứ Sáu, 25.12.` : `Cảm ơn ${r.name} đã gửi lời chúc — chúng tôi rất trân trọng.`; core.classList.add('done'); };
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) thanks(saved);
+  // hồi âm đã lưu trên máy nhưng chưa tới Google Sheet → gửi bù khi khách mở lại thiệp
+  const resend = async () => { if (!saved || saved.sent) return; try { await report({ type: 'rsvp', ...saved }); saved.sent = true; localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
   $('#rsvp').addEventListener('submit', async e => { e.preventDefault();
     const r = { name: $('#rName').value.trim(), attend, count, msg: $('#rMsg').value.trim(), at: new Date().toISOString() };
     const b = $('#rsvp button[type=submit]'); b.disabled = true;
-    try { await report({ type: 'rsvp', ...r }); localStorage.setItem(KEY, JSON.stringify(r)); thanks(r); toast('Đã gửi hồi âm'); }
+    try { await report({ type: 'rsvp', ...r }); r.sent = true; if (saved) saved.sent = true; localStorage.setItem(KEY, JSON.stringify(r)); thanks(r); toast('Đã gửi hồi âm'); }
     catch { toast('Chưa gửi được, bạn thử lại nhé'); } finally { b.disabled = false; } });
   $('#editRsvp').addEventListener('click', () => core.classList.remove('done'));
 })();
